@@ -7,19 +7,6 @@ import * as THREE from 'three';
 import { useControls, folder, Leva } from 'leva';
 import './styles.css';
 
-const DemoName: FC = () => (
-  <div className="demo-container">
-    <div className="demo-name">Dithering Shader</div>
-    <div className="demo-author">
-      made by <span className="underlined">
-        <a href="https://niccolofanton.dev" target="_blank" rel="noopener noreferrer">niccolofanton</a>
-      </span>
-      {" • "}
-      <a href="https://github.com/niccolofanton/dithering-shader" target="_blank" rel="noopener noreferrer" className="github-link">GitHub</a>
-    </div>
-  </div>
-);
-
 // Pre-loading the model to avoid blocking the main thread later
 // useGLTF.preload('/jousting_helmet-transformed.glb');
 
@@ -109,7 +96,6 @@ export default function App(): JSX.Element {
         <EnvironmentWrapper intensity={intensity} highlight={highlight} />
         <Effects />
       </Canvas>
-      <DemoName />
     </>
   )
 }
