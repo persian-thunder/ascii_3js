@@ -35,14 +35,44 @@ export const PostProcessing = () => {
   const {
     ditheringGridSize,
     pixelSizeRatio,
-    grayscaleOnly
+    grayscaleOnly,
+    patternName,
+    colorModeName,
+    darkColor,
+    lightColor
   } = useControls({
     'Dithering': folder({
+      patternName: {
+        value: 'Bayer 4x4',
+        options: ['Bayer 4x4', 'Bayer 8x8', 'Bayer 2x2', 'Halftone', 'Clustered 4x4'],
+        label: 'Pattern'
+      },
       ditheringGridSize: { value: 4, min: 1, max: 20, step: 1, label: 'Effect Resolution' },
       pixelSizeRatio: { value: 1, min: 1, max: 10, step: 1, label: 'Pixelation Strength' },
-      grayscaleOnly: { value: true, label: 'Grayscale Only' }
+      grayscaleOnly: { value: true, label: 'Grayscale Only' },
+      colorModeName: {
+        value: 'Original',
+        options: ['Original', 'Two-tone', 'Per-channel'],
+        label: 'Color Mode'
+      },
+      darkColor: { value: '#000000', label: 'Dark Color' },
+      lightColor: { value: '#ffffff', label: 'Light Color' }
     })
   });
+
+  const patternType = {
+    'Bayer 4x4': 0,
+    'Bayer 8x8': 1,
+    'Bayer 2x2': 2,
+    'Halftone': 3,
+    'Clustered 4x4': 4,
+  }[patternName as string] ?? 0;
+
+  const colorMode = {
+    'Original': 0,
+    'Two-tone': 1,
+    'Per-channel': 2,
+  }[colorModeName as string] ?? 0;
 
   const {
     bloom2Enabled,
@@ -97,7 +127,11 @@ export const PostProcessing = () => {
     composer.addPass(new EffectPass(camera, new DitheringEffect({
       gridSize: ditheringGridSize,
       pixelSizeRatio,
-      grayscaleOnly
+      grayscaleOnly,
+      patternType,
+      colorMode,
+      darkColor: new THREE.Color(darkColor),
+      lightColor: new THREE.Color(lightColor)
     })));
 
     if (bloom2Enabled) {
@@ -122,8 +156,12 @@ export const PostProcessing = () => {
     bloom2Radius, 
     bloom2Smoothing,
     ditheringGridSize,
-    pixelSizeRatio, 
-    grayscaleOnly
+    pixelSizeRatio,
+    grayscaleOnly,
+    patternType,
+    colorMode,
+    darkColor,
+    lightColor
   ]);
 
   // Handle rendering

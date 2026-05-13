@@ -21,7 +21,9 @@ const DemoName: FC = () => (
 );
 
 // Pre-loading the model to avoid blocking the main thread later
-useGLTF.preload('/jousting_helmet-transformed.glb');
+// useGLTF.preload('/jousting_helmet-transformed.glb');
+
+useGLTF.preload('/water.glb');
 
 /**
  * Main application component
@@ -137,18 +139,12 @@ interface HelmetProps {
  * 3D Helmet model component 
  */
 function Helmet(props: HelmetProps): JSX.Element {
-  const { nodes, materials } = useGLTF('/jousting_helmet-transformed.glb') as any;
+  const { nodes } = useGLTF('/water.glb') as any;
   return (
     <group {...props} dispose={null}>
-      <mesh
-        castShadow
-        geometry={nodes.Object_2.geometry}
-        material={materials.model_Material_u1_v1}
-        material-roughness={0.15}
-        position={[-2.016, -0.06, 1.381]}
-        rotation={[-1.601, 0.068, 2.296]}
-        scale={0.038}
-      />
+      <mesh castShadow geometry={nodes.mesh_0.geometry}>
+        <meshStandardMaterial color="white" roughness={0.15} metalness={0.5} />
+      </mesh>
     </group>
-  )
+  );
 } 

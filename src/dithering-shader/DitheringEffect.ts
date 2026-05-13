@@ -14,6 +14,10 @@ export interface DitheringEffectOptions {
   invertColor?: boolean;
   pixelSizeRatio?: number;
   grayscaleOnly?: boolean;
+  patternType?: number;
+  colorMode?: number;
+  darkColor?: THREE.Color;
+  lightColor?: THREE.Color;
 }
 
 /**
@@ -24,7 +28,7 @@ export class DitheringEffect extends Effect {
   /**
    * Map of uniforms used by the shader
    */
-  uniforms: Map<string, THREE.Uniform<number | THREE.Vector2>>;
+  uniforms: Map<string, THREE.Uniform<number | THREE.Vector2 | THREE.Color>>;
 
   /**
    * Creates a new dithering effect instance
@@ -37,10 +41,14 @@ export class DitheringEffect extends Effect {
     luminanceMethod = 0,
     invertColor = false,
     pixelSizeRatio = 1,
-    grayscaleOnly = false
+    grayscaleOnly = false,
+    patternType = 0,
+    colorMode = 0,
+    darkColor = new THREE.Color(0x000000),
+    lightColor = new THREE.Color(0xffffff)
   }: DitheringEffectOptions = {}) {
     // Initialize uniforms with default values
-    const uniforms = new Map<string, THREE.Uniform<number | THREE.Vector2>>([
+    const uniforms = new Map<string, THREE.Uniform<number | THREE.Vector2 | THREE.Color>>([
       ["time", new THREE.Uniform(time)],
       ["resolution", new THREE.Uniform(resolution)],
       ["gridSize", new THREE.Uniform(gridSize)],
@@ -48,7 +56,11 @@ export class DitheringEffect extends Effect {
       ["invertColor", new THREE.Uniform(invertColor ? 1 : 0)],
       ["ditheringEnabled", new THREE.Uniform(1)], // Enabled by default
       ["pixelSizeRatio", new THREE.Uniform(pixelSizeRatio)],
-      ["grayscaleOnly", new THREE.Uniform(grayscaleOnly ? 1 : 0)]
+      ["grayscaleOnly", new THREE.Uniform(grayscaleOnly ? 1 : 0)],
+      ["patternType", new THREE.Uniform(patternType)],
+      ["colorMode", new THREE.Uniform(colorMode)],
+      ["darkColor", new THREE.Uniform(darkColor)],
+      ["lightColor", new THREE.Uniform(lightColor)]
     ]);
 
     super("DitheringEffect", ditheringShader, {
